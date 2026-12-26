@@ -51,6 +51,10 @@
 
 </head>
 <body>
+<!-- GNB -->
+<div class="page-wrap">
+    <div class="page-main" id="page-main">
+        <jsp:include page="header.jsp"></jsp:include>
 <!--页头-->
 <div class="header-nav-box">
     <div class="container">

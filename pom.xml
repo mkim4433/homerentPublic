@@ -208,16 +208,16 @@
         <artifactId>pagehelper</artifactId>
         <version>5.1.2</version>
     </dependency>
-    <!-- JSTL标签类 -->
+    <!-- JSTL标签类 (javax.servlet:jstl은 Spring Boot parent가 관리) -->
     <dependency>
-        <groupId>jstl</groupId>
-        <artifactId>jstl</artifactId>
-        <version>${jstl.version}</version>
+        <groupId>org.apache.taglibs</groupId>
+        <artifactId>taglibs-standard-impl</artifactId>
+        <version>1.2.5</version>
     </dependency>
     <dependency>
-        <groupId>taglibs</groupId>
-        <artifactId>standard</artifactId>
-        <version>${taglibs.standard.version}</version>
+        <groupId>org.apache.taglibs</groupId>
+        <artifactId>taglibs-standard-spec</artifactId>
+        <version>1.2.5</version>
     </dependency>
     <!-- 阿里短信服务 -->
     <dependency>

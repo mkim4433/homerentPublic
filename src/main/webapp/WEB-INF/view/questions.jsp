@@ -1816,7 +1816,7 @@
             </li>
 
             <li>
-                <a href="/aboutus/contact?op=2#contact_mess_anchor" target="_blank" class="sprites side-comment"></a>
+                <a href="/aboutus/contact?op=2#contact_mess_anchor" class="sprites side-comment"></a>
                 <div class="side-desc">留言建议</div>
             </li>
             <li class="side-weixin-box">
@@ -1833,7 +1833,7 @@
 
 
     <div class="customer-service" id="customer-service">
-        <a class="bar-link" onclick="NTKF.im_openInPageChat('kf_9452_1480658837072')" target="_blank" rel="nofollow">
+        <a class="bar-link" onclick="NTKF.im_openInPageChat('kf_9452_1480658837072')" rel="nofollow">
             <img src="${pageContext.request.contextPath}/img/serv.gif" id="customer-service-img"/>
             <img src="${pageContext.request.contextPath}/img/serv_hover.gif" style="display:none"/>
         </a>
