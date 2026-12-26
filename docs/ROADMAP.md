@@ -50,7 +50,7 @@ JSP → Vue3 + REST 전환과 현재 가동 이슈를 **의존성 기준**으로
 - [ ] 기동 환경 확정 반영 (JDK 12, MySQL 3307, connector 8.0.33) — `docs/DATABASE.md` 6장 기준
 
 ### Phase 1 — 설계 결정 (Blocking: 모든 후속 작업의 전제)
-- [ ] **D1 인증 전략**: 세션 유지(`withCredentials`) vs JWT. → 영향: Phase 2 인증필터, Phase 4 가드/스토어, 전 API
+- [x] **D1 인증 전략**: **세션 유지**로 확정([AUTH_STRATEGY.md](./decisions/AUTH_STRATEGY.md)) — `withCredentials` + CORS. → 영향: Phase 2 인증필터, Phase 4 가드/스토어, 전 API
 - [ ] **D2 응답/페이징 표준**: `{code,message,data}` + `Page{content,page,size,totalElements,totalPages}`. → 영향: 전 컨트롤러, axios 클라이언트
 - [ ] **D3 파일 업로드/정적 서빙**: 로컬 `webapp/upload/` → `/uploads/**` vs 오브젝트 스토리지. → 영향: 프로필/매물/임대인신청 업로드
 - [ ] **D4 실행 환경**: 타깃 JDK(8 유지 vs 12), MySQL 버전/커넥터, 빌드 산출물(jar) 정책 확정
@@ -137,7 +137,7 @@ JSP → Vue3 + REST 전환과 현재 가동 이슈를 **의존성 기준**으로
 | 문서(AGENTS/ARCHITECTURE/DATABASE/MIGRATION_PLAN/API_SPEC) | ✅ 완료 |
 | DB 생성·복원, 로컬 기동(MySQL 3307 / 앱 9999, JDK 12) | ✅ 완료 |
 | Phase 0 `header.jsp` / `index.jsp` 복원 | ⬜ 미착수 (현재 500/404 원인) |
-| Phase 1 결정(D1~D4) | ⬜ 미착수 — **다음 착수 지점** |
+| Phase 1 결정(D1~D4) | 🟡 D1(인증 전략=세션 유지) 완료, D2~D4 미착수 |
 | Phase 2~6 | ⬜ 미착수 |
 
 > **다음 액션 제안:** Phase 1의 **D1(인증 전략) · D2(응답/페이징 표준)** 결정을 먼저 내리고, 그와 병행해 Phase 0의 `header.jsp`/`index.jsp`를 복원해 현재 앱을 검증 가능한 레퍼런스로 만드는 것.

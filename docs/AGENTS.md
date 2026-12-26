@@ -176,13 +176,13 @@ model.addAttribute("pageInfo", page);
 
 - **뷰 누락:** 컨트롤러가 반환하는 `login`, `list_user`, `list_rentOut`, `list_rentGet`, `list_message`, `list_Owner`, `pushRent`, `pushRoom`, `push_message`, `bill`, `asForlianjia`, `ownerInfo`, `error` 등의 JSP가 `WEB-INF/view/`에 **없습니다**. 관련 화면을 만들거나 수정할 때 주의.
 - **`index.jsp` 위치:** `index.jsp`는 `webapp/` 루트에만 있고 `WEB-INF/view/`에는 없습니다. 뷰 리졸버(prefix=`/WEB-INF/view/`)와 어긋날 수 있습니다.
-- **`LoginInterceptor` 미등록:** 클래스는 있으나 `WebMvcConfigurer` 등록이 없어 실제로 동작하지 않을 수 있습니다. 인증 처리를 추가/수정할 때 확인.
+- **`LoginInterceptor` 미등록:** 클래스는 있으나 `WebMvcConfigurer` 등록이 없어 실제로 동작하지 않을 수 있습니다. 인증 처리를 추가/수정할 때 확인. (인증 전략은 **세션 유지**로 확정 — `docs/decisions/AUTH_STRATEGY.md`; Task 1.1.4에서 `@Configuration` 등록 + 401 전환 예정)
 - **`web.xml` 레거시:** `applicationContext-*.xml`을 참조하지만 해당 파일이 없습니다(Spring Boot JavaConfig 방식). `web.xml`은 레거시로 간주.
 - **중복 의존성:** `pom.xml`에 `fastjson`, `mysql-connector-java`, `druid` 등이 중복 선언되어 있습니다. 의존성 추가/정리 시 주의.
 - **응답/메서드 혼재:** `@RequestMapping`에 HTTP 메서드 구분이 없고 GET/POST가 혼용됩니다. REST 전환 시 메서드 설계 필요.
 - **`MessageController.findMyMessage`** 는 이름과 달리 사용자 목록을 반환합니다(버그성).
 - **파일 업로드:** `webapp/upload/` 로컬 저장 + `UUID.jpg`. 업로드 API 수정 시 저장 경로/서빙 경로를 함께 확인.
-- **세션 인증:** 로그인 성공 시 `session.setAttribute("user", TUser)`. JSP는 `${user.xxx}`로 참조.
+- **세션 인증(확정 유지):** 로그인 성공 시 `session.setAttribute("user", TUser)`. JSP는 `${user.xxx}`로 참조. 인증 전략 = 세션 유지(`docs/decisions/AUTH_STRATEGY.md`).
 
 ---
 

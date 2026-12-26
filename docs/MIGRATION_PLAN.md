@@ -12,7 +12,7 @@ JSP 기반 화면을 **Vue3 SPA**로, 서버 렌더링/AJAX 호출을 **REST API
 - **범위:** 공개(매물/구하기/안내) · 인증/회원 · 마이페이지 · 관리자 화면.
 - **핵심 과제:**
   1. 서버 사이드 렌더링(JSTL `Model`) → JSON API + Vue 상태로 전환
-  2. 세션 인증 → 토큰(JWT) 또는 세션쿠키 유지 전략 결정
+  2. ~~세션 인증 → 토큰(JWT) 또는 세션쿠키 유지 전략 결정~~ → **세션 유지로 확정** ([AUTH_STRATEGY.md](./decisions/AUTH_STRATEGY.md))
   3. 응답 형식 3종 혼재(`ResponseResult` / `PageInfo` / 엔티티) → 표준화
   4. 누락된 JSP 화면(관리자/등록) 신규 개발
 
@@ -21,7 +21,7 @@ JSP 기반 화면을 **Vue3 SPA**로, 서버 렌더링/AJAX 호출을 **REST API
 ## 2. 마이그레이션 관점의 현재 구조 요약
 
 - **렌더링:** 대부분 서버 사이드 JSP 렌더링. 일부만 `$.ajax/$.post`로 JSON 수신.
-- **인증:** 세션 기반(`session.getAttribute("user")`). SPA에는 `axios withCredentials` + CORS/세션 또는 JWT가 필요.
+- **인증:** 세션 기반(`session.getAttribute("user")`). **세션 유지로 확정**([AUTH_STRATEGY.md](./decisions/AUTH_STRATEGY.md)) → SPA는 `axios withCredentials` + CORS(`allowCredentials`)로 세션 쿠키 사용.
 - **응답 혼재:** ① 뷰 이름 반환 ② `@ResponseBody ResponseResult{state,message}` ③ `@ResponseBody` 엔티티/`PageInfo`.
 - **페이징:** PageHelper `PageInfo` (`list`, `pageNum`, `pageSize`, `total`, `pages` ...).
 - **파일 업로드:** `MultipartFile` + 로컬 `webapp/upload/` 저장 + `UUID.jpg`.
@@ -161,7 +161,7 @@ Admin       : GET /api/admin/users | rentouts | rentgets | messages | owner-appl
 
 ## 6. 마이그레이션 시 핵심 고려사항
 
-1. **세션 → 인증 전략:** 현재 모든 컨트롤러가 `HttpSession`의 `user` 사용. SPA(Vue3)에선 `axios withCredentials` + CORS/세션 유지 또는 **JWT 전환** 필요. `LoginInterceptor`도 미등록이라 인증 가드를 새로 설계.
+1. **인증 전략 (확정):** **세션 유지**로 확정([AUTH_STRATEGY.md](./decisions/AUTH_STRATEGY.md)). 현재 모든 컨트롤러가 `HttpSession`의 `user` 사용 → SPA(Vue3)는 `axios withCredentials` + CORS(`allowCredentials`, 명시 origin)로 세션 쿠키 사용. `LoginInterceptor`는 미등록 → `@Configuration` 등록 + 미인증 시 401 JSON으로 전환.
 2. **응답 형식 통일:** `ResponseResult{state,message}` / `PageInfo` / 엔티티 직접 반환 3종 혼재 → `{code, message, data}` + `Page` 구조로 표준화 권장.
 3. **컨트롤러 반환값 분리:** 뷰 이름 문자열을 반환하는 메서드(예: `findRentOut`, `findAllUser`)는 Vue3에선 **JSON만 반환**하도록 `@RestController`(또는 `@ResponseBody`)로 전환. 뷰 라우팅은 프론트 라우터가 담당.
 4. **누락 화면 다수:** 관리자 CRUD 및 등록 화면 JSP가 저장소에 없어 **신규 Vue 페이지 + 신규 API 검증** 필요(3-B 참고).
@@ -181,7 +181,7 @@ Admin       : GET /api/admin/users | rentouts | rentgets | messages | owner-appl
 | **(D)** | 백엔드를 `@RestController`/REST 엔드포인트로 리팩터링 시작 |
 
 ### 권장 진행 순서
-1. **인증 전략 확정** (세션 유지 vs JWT) — 모든 화면에 영향
+1. ~~인증 전략 확정 (세션 유지 vs JWT)~~ → **세션 유지로 확정**([AUTH_STRATEGY.md](./decisions/AUTH_STRATEGY.md)) — 모든 화면에 영향
 2. **응답/페이징 표준 확정** → 백엔드 공통 래퍼/예외 처리
 3. **공개 조회 화면부터** (홈 → 매물 목록/상세 → 구하기) Vue3 + REST 전환
 4. **인증/마이페이지** 전환

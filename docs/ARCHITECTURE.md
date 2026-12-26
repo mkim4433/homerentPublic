@@ -85,8 +85,9 @@ GET/POST /user/deleteUser/{ids}
 - **세션 타임아웃:** `application.yml` `server.servlet.session.timeout: 86400` (초).
 - **JSP 접근:** `${user.xxx}` (세션의 `user` 속성).
 - **로그아웃:** `GET /user/logout` → `session.invalidate()` → `/main/toIndex` 리다이렉트.
+- **인증 전략(확정):** **세션 기반 유지** — [decisions/AUTH_STRATEGY.md](./decisions/AUTH_STRATEGY.md). Vue3 SPA는 `axios withCredentials` + CORS(`allowCredentials`, 명시 origin)로 세션 쿠키(`JSESSIONID`) 사용.
 - **LoginInterceptor:** `com.interceptor.LoginInterceptor`는 `preHandle`에서 세션 `user` 확인 후 없으면 `/main/toShowLogin` 리다이렉트.
-  - ⚠️ 현재 `WebMvcConfigurer`에 **등록되어 있지 않아** 실질적으로 적용되지 않습니다(설계상 미완성).
+  - ⚠️ 현재 `WebMvcConfigurer`에 **등록되어 있지 않아** 실질적으로 적용되지 않습니다 → Task 1.1.4에서 `@Configuration` 등록 + 미인증 시 **401 JSON** 전환 예정.
 - **권한 구분:** JSP에서 `user.username == 'admin'` 이면 관리자 메뉴 노출(`user_left.jsp`). 별도 RBAC 미들웨어는 미구현(테이블 `t_role/t_permission/t_user_role`은 존재하나 컨트롤러에서 미사용).
 
 ---
@@ -143,7 +144,7 @@ GET/POST /user/deleteUser/{ids}
 
 ## 8. 현재 설계의 한계 / 개선 지점
 
-- 인증 인터셉터 미등록, 세션 기반 인증(SPA에 부적합).
+- 인증 인터셉터 미등록(등록·401 전환 예정), 세션 기반 인증 유지로 확정(SPA엔 CORS + `withCredentials` 필요).
 - 응답 형식 3종 혼재(`ResponseResult` / `PageInfo` / 엔티티 직접 반환), HTTP 메서드 미구분.
 - 뷰(JSP) 누락 다수(관리자/등록 화면).
 - `web.xml` 레거시 설정, 중복 의존성.

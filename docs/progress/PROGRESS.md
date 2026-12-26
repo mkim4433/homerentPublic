@@ -39,9 +39,9 @@ Task 종료 시 **통과 기준(Pass Criteria)** 으로 완료 여부를 테스�
 - **담당자:** A
 - **의존성:** 없음 (최우선 선행 작업)
 - **Subtask:**
-  - [ ] 1.1.1 현재 세션 기반 인증 구조 분석 (`HttpSession`, `LoginInterceptor`)
-  - [ ] 1.1.2 JWT vs 세션쿠키 비교표 작성 (장단점, 구현 비용, 보안)
-  - [ ] 1.1.3 최종 전략 결정 및 문서화 (`docs/decisions/AUTH_STRATEGY.md`)
+  - [x] 1.1.1 현재 세션 기반 인증 구조 분석 (`HttpSession`, `LoginInterceptor`)
+  - [x] 1.1.2 JWT vs 세션쿠키 비교표 작성 (장단점, 구현 비용, 보안)
+  - [x] 1.1.3 최종 전략 결정 및 문서화 (`docs/decisions/AUTH_STRATEGY.md`)
   - [ ] 1.1.4 `LoginInterceptor` 등록/설계 (미등록 상태 → 활성화)
   - [ ] 1.1.5 CORS + `withCredentials` 또는 JWT 헤더 처리 정책 확정
 - **통과 기준:**

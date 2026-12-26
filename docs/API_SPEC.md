@@ -11,8 +11,8 @@ Vue3 SPA 전환을 위한 **제안 REST API 스펙**입니다. 현재 백엔드�
 - `http://localhost:9999/api` (예: `/api/rentouts`)
 
 ### 1-2. 인증
-- **옵션 A (세션 유지):** `axios.defaults.withCredentials = true`, 서버 CORS `allowCredentials`. 로그인 후 세션 쿠키 유지.
-- **옵션 B (JWT 권장):** `POST /api/auth/login` → `{ token }` 반환, 이후 `Authorization: Bearer <token>`.
+- **결정: 세션 기반 인증 유지** (→ [decisions/AUTH_STRATEGY.md](./decisions/AUTH_STRATEGY.md)). `axios.defaults.withCredentials = true`, 서버 CORS `allowCredentials(true)` + 명시 origin. 로그인 후 세션 쿠키(`JSESSIONID`) 유지.
+- (참고/대안, 미채택) JWT: `POST /api/auth/login` → `{ token }`, `Authorization: Bearer <token>` — 이번 마이그레이션에서는 사용하지 않음.
 - 인증이 필요한 엔드포인트는 `401` 반환. 관리자 전용은 `403`.
 
 ### 1-3. 공통 응답 래퍼 (제안)
@@ -224,7 +224,7 @@ Vue3 SPA 전환을 위한 **제안 REST API 스펙**입니다. 현재 백엔드�
 
 ## 12. 참고 / 미결 사항
 
-- **인증 방식(세션 vs JWT)** 결정 후 `axios` 인터셉터/가드 설계 필요.
+- **인증 방식은 세션 유지로 확정**(→ [decisions/AUTH_STRATEGY.md](./decisions/AUTH_STRATEGY.md)). `axios` withCredentials/인터셉터·라우터 가드 설계는 Phase 4에서 진행.
 - **파일 업로드** 저장/서빙 경로(로컬 `webapp/upload/` → `/uploads/**` 또는 오브젝트 스토리지) 확정 필요.
 - **응답 래퍼** 도입 시 기존 `ResponseResult{state,message}`와의 하위호환/마이그레이션 계획 필요.
 - **누락 화면**(관리자/등록)은 신규 API 동작 검증이 필요합니다(현재 JSP 없음).
