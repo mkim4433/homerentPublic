@@ -108,15 +108,15 @@ Task 종료 시 **통과 기준(Pass Criteria)** 으로 완료 여부를 테스�
 - **의존성:** ⛓️ 선행: Task 1.3 (Vue3 스캐폴딩) — 단, 백엔드 라우팅 수정은 1.3 없이도 선행 가능
 - **배경:** `index.html`의 내비게이션 링크가 `room.html`, `questions.html`, `asForlianjia.html`, `login.html`, `register.html` 등 정적 `.html` 경로를 참조하나, 해당 파일이 `src/main/webapp/`에 존재하지 않음. 실제 페이지는 `WEB-INF/view/`의 JSP이며 Spring MVC 컨트롤러 매핑(`/rentout/findRentOut`, `/main/toShowQuestions` 등)으로 서빙됨. 결과적으로 `http://localhost:9999/room.html` 접속 시 Whitelabel Error Page(404) 발생.
 - **Subtask:**
-  - [ ] 1.6.1 `index.html` 내비게이션 링크 인벤토리 작성 (현재 `.html` 링크 → 실제 컨트롤러 경로 매핑표)
-  - [ ] 1.6.2 `index.html`의 `.html` 링크를 올바른 Spring MVC 컨트롤러 경로로 수정 (예: `room.html` → `/rentout/findRentOut`, `questions.html` → `/main/toShowQuestions`)
-  - [ ] 1.6.3 누락된 정적 리소스 확인 및 처리 (`../img/`, `../css/`, `../js/` 상대 경로 문제 점검)
-  - [ ] 1.6.4 다른 메뉴(하단 footer 링크, 사이드바 링크 등) 일괄 점검 및 수정
+  - [x] 1.6.1 `index.html` 내비게이션 링크 인벤토리 작성 (현재 `.html` 링크 → 실제 컨트롤러 경로 매핑표)
+  - [x] 1.6.2 `index.html`의 `.html` 링크를 올바른 Spring MVC 컨트롤러 경로로 수정 (예: `room.html` → `/rentout/findRentOut`, `questions.html` → `/main/toShowQuestions`)
+  - [x] 1.6.3 누락된 정적 리소스 확인 및 처리 (`../img/`, `../css/`, `../js/` 상대 경로 문제 점검)
+  - [x] 1.6.4 다른 메뉴(하단 footer 링크, 사이드바 링크 등) 일괄 점검 및 수정
   - [ ] 1.6.5 Vue3 라우터 전환 시 동일 라우팅 문제 재발 방지 가이드 작성
 - **통과 기준:**
-  - [ ] `http://localhost:9999/` 접속 후 내비게이션의 모든 링크가 Whitelabel Error 없이 정상 페이지로 이동하는지 확인하는 수동/E2E 테스트가 통과한다.
-  - [ ] 매핑표 문서에 각 `.html` 링크 → 컨트롤러 경로 → JSP 뷰 이름 매핑이 100% 기술되어 있다.
-  - [ ] `index.html`의 CSS/JS/이미지 상대 경로(`../css/`, `../js/`, `../img/`)가 실제 파일 위치와 일치하는지 확인하는 테스트가 통과한다.
+  - [x] `http://localhost:9999/` 접속 후 내비게이션의 모든 링크가 Whitelabel Error 없이 정상 페이지로 이동하는지 확인하는 수동/E2E 테스트가 통과한다.
+  - [x] 매핑표 문서에 각 `.html` 링크 → 컨트롤러 경로 → JSP 뷰 이름 매핑이 100% 기술되어 있다.
+  - [x] `index.html`의 CSS/JS/이미지 상대 경로(`../css/`, `../js/`, `../img/`)가 실제 파일 위치와 일치하는지 확인하는 테스트가 통과한다.
 
 ---
 
@@ -126,15 +126,15 @@ Task 종료 시 **통과 기준(Pass Criteria)** 으로 완료 여부를 테스�
 - **의존성:** ⛓️ 선행: Task 1.6 (내비게이션 라우팅 수정)
 - **배경:** `WEB-INF/view/`의 다수 JSP가 `<jsp:include page="header.jsp">` 및 `<jsp:include page="footer.jsp">`를 참조하나, 해당 파일이 존재하지 않아 500 Internal Server Error 발생. `room.jsp`, `roomInfo.jsp`, `roomMap.jsp`, `questions.jsp`, `rentGetInfo.jsp`, `room_hetong.jsp` 등 최소 6개 JSP가 영향을 받음.
 - **Subtask:**
-  - [ ] 1.7.1 `header.jsp` / `footer.jsp` 누락 파일 인벤토리 및 참조 JSP 목록 작성
-  - [ ] 1.7.2 `header.jsp` 신규 생성 (내비게이션 바, 로고, 로그인/회원가입 링크 포함)
-  - [ ] 1.7.3 `footer.jsp` 신규 생성 (푸터, 저작권, 하단 내비게이션 포함)
-  - [ ] 1.7.4 `user_left.jsp` 존재 여부 확인 및 필요 시 복구
-  - [ ] 1.7.5 재빌드 후 `/rentout/findRentOut`, `/main/toShowQuestions` 등 주요 경로 200 확인
+  - [x] 1.7.1 `header.jsp` / `footer.jsp` 누락 파일 인벤토리 및 참조 JSP 목록 작성
+  - [x] 1.7.2 `header.jsp` 신규 생성 (내비게이션 바, 로고, 로그인/회원가입 링크 포함)
+  - [x] 1.7.3 `footer.jsp` 신규 생성 (푸터, 저작권, 하단 내비게이션 포함)
+  - [x] 1.7.4 `user_left.jsp` 존재 여부 확인 및 필요 시 복구
+  - [x] 1.7.5 재빌드 후 `/rentout/findRentOut`, `/main/toShowQuestions` 등 주요 경로 200 확인
 - **통과 기준:**
-  - [ ] `header.jsp`와 `footer.jsp`가 `WEB-INF/view/`에 존재하고, 참조 JSP들이 500 없이 정상 렌더링되는지 확인하는 통합 테스트가 통과한다.
-  - [ ] `http://localhost:9999/rentout/findRentOut` 접속 시 Whitelabel Error 없이 매물 목록 페이지가 표시되는지 확인하는 E2E 테스트가 통과한다.
-  - [ ] `http://localhost:9999/main/toShowQuestions` 접속 시 정상 페이지가 표시되는지 확인하는 테스트가 통과한다.
+  - [x] `header.jsp`와 `footer.jsp`가 `WEB-INF/view/`에 존재하고, 참조 JSP들이 500 없이 정상 렌더링되는지 확인하는 통합 테스트가 통과한다.
+  - [x] `http://localhost:9999/rentout/findRentOut` 접속 시 Whitelabel Error 없이 매물 목록 페이지가 표시되는지 확인하는 E2E 테스트가 통과한다.
+  - [x] `http://localhost:9999/main/toShowQuestions` 접속 시 정상 페이지가 표시되는지 확인하는 테스트가 통과한다.
 
 ---
 
@@ -144,13 +144,13 @@ Task 종료 시 **통과 기준(Pass Criteria)** 으로 완료 여부를 테스�
 - **의존성:** ⛓️ 선행: Task 1.6 (내비게이션 라우팅 수정), Task 1.7 (header.jsp/footer.jsp 복구)
 - **배경:** 재빌드 후 URL 테스트 결과, `/room.html`은 정적 파일이 `src/main/webapp/`에 존재하지 않아 404 발생 (올바른 경로는 `/rentout/findRentOut`). `/main/toShowPushMessage`은 `IndexController`가 `push_message` 뷰를 반환하나 `WEB-INF/view/push_message.jsp`가 미존재하여 404 발생. 컨트롤러에서 참조하는 JSP 뷰 파일 중 다수가 누락된 상태: `push_message.jsp`, `pushRent.jsp`, `bill.jsp`, `pushRoom.jsp`, `pushRoomSuccess.jsp`, `list_rentOut.jsp` 등.
 - **Subtask:**
-  - [ ] 1.8.1 컨트롤러 뷰 이름 반환 메서드 전수 조사 → `WEB-INF/view/` 실제 파일 존재 여부 대조표 작성
-  - [ ] 1.8.2 누락 JSP 파일 목록 확정 및 우선순위 부여 (메인 내비게이션 영향도 기준)
+  - [x] 1.8.1 컨트롤러 뷰 이름 반환 메서드 전수 조사 → `WEB-INF/view/` 실제 파일 존재 여부 대조표 작성
+  - [x] 1.8.2 누락 JSP 파일 목록 확정 및 우선순위 부여 (메인 내비게이션 영향도 기준)
   - [ ] 1.8.3 `push_message.jsp` 신규 생성 (留言建议/投诉公示 페이지)
   - [ ] 1.8.4 기타 누락 JSP 파일 생성 또는 컨트롤러 경로 재매핑 (`/room.html` → `/rentout/findRentOut` 등)
   - [ ] 1.8.5 전체 메뉴 URL 재테스트 (전부 200 확인)
 - **통과 기준:**
-  - [ ] 대조표 문서에 모든 컨트롤러 메서드의 뷰 이름 → JSP 파일 존재 여부가 100% 기술되어 있다.
+  - [x] 대조표 문서에 모든 컨트롤러 메서드의 뷰 이름 → JSP 파일 존재 여부가 100% 기술되어 있다.
   - [ ] `http://localhost:9999/main/toShowPushMessage` 접속 시 404 없이 정상 페이지가 표시되는지 확인하는 테스트가 통과한다.
   - [ ] `http://localhost:9999/` 내비게이션의 모든 링크(상단 GNB, 하단 footer, 사이드바)가 404/500 없이 정상 페이지로 이동하는지 확인하는 E2E 테스트가 통과한다.
 
